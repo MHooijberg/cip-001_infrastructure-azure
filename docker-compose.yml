@@ -1,0 +1,17 @@
+services:
+  terraform:
+    build: .
+    container_name: terraform
+    working_dir: /workspace
+    volumes:
+      - ./src:/workspace                    # Mount current project dir
+      - ~/.aws:/root/.aws
+      - ~/.azure:/root/.azure
+      # - ~/.aws/sso:/root/.aws/sso:ro      # Uncomment if you use AWS SSO
+    environment:
+      - AWS_REGION=us-east-1
+      - ARM_SUBSCRIPTION_ID=
+      - ARM_TENANT_ID=
+      - ARM_CLIENT_ID=
+      - ARM_CLIENT_SECRET=
+    # entrypoint: ["terraform"]
